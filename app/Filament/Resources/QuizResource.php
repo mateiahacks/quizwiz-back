@@ -3,8 +3,15 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\QuizResource\Pages;
+use App\Filament\Resources\QuizResource\RelationManagers\CategoriesRelationManager;
+use App\Filament\Resources\QuizResource\RelationManagers\QuestionsRelationManager;
 use App\Models\Quiz;
 use Filament\Forms\Form;
+use Filament\Infolists\Components\Group;
+use Filament\Infolists\Components\ImageEntry;
+use Filament\Infolists\Components\Section;
+use Filament\Infolists\Components\TextEntry;
+use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -51,6 +58,7 @@ class QuizResource extends Resource
 			])
 			->actions([
 				Tables\Actions\EditAction::make(),
+				Tables\Actions\ViewAction::make(),
 			])
 			->bulkActions([
 				Tables\Actions\BulkActionGroup::make([
@@ -59,9 +67,33 @@ class QuizResource extends Resource
 			]);
 	}
 
+	public static function infoList(Infolist $infoList): InfoList
+	{
+		return $infoList
+			->schema([
+				Section::make('Quiz')
+				->columns(2)
+				->schema([
+					Group::make()
+					->schema([
+						ImageEntry::make('image'),
+						TextEntry::make('instructions'),
+					]),
+					Group::make()
+					->schema([
+						TextEntry::make('title'),
+						TextEntry::make('difficulty_level'),
+						TextEntry::make('total_time'),
+					]),
+				]),
+			]);
+	}
+
 	public static function getRelations(): array
 	{
 		return [
+			CategoriesRelationManager::class,
+			QuestionsRelationManager::class,
 		];
 	}
 
@@ -71,6 +103,7 @@ class QuizResource extends Resource
 			'index'  => Pages\ListQuizzes::route('/'),
 			'create' => Pages\CreateQuiz::route('/create'),
 			'edit'   => Pages\EditQuiz::route('/{record}/edit'),
+			'view'   => Pages\ViewQuiz::route('/{record}'),
 		];
 	}
 }
