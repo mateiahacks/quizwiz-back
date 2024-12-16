@@ -24,17 +24,21 @@ class Answer extends Model
 		return $this->belongsTo(Question::class);
 	}
 
-	public static function getForm(): array
+	public static function getForm($id = null): array
 	{
 		return [
 			Select::make('question_id')
+				->hidden(function () use ($id) {
+					return $id !== null;
+				})
+				->columnSpan(1)
 				->relationship('question', 'id')
 				->required(),
 			TextInput::make('content')
 				->required()
 				->maxLength(255),
 			Toggle::make('is_correct')
-				->required(),
+				->default(false),
 		];
 	}
 }

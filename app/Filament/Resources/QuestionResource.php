@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\QuestionResource\Pages;
+use App\Filament\Resources\QuestionResource\RelationManagers\AnswersRelationManager;
 use App\Models\Question;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Section;
@@ -76,6 +77,7 @@ class QuestionResource extends Resource
 	public static function getRelations(): array
 	{
 		return [
+			AnswersRelationManager::class,
 		];
 	}
 
