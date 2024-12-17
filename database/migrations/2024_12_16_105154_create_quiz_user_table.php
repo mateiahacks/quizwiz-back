@@ -13,8 +13,8 @@ return new class extends Migration {
 		Schema::create('quiz_user', function (Blueprint $table) {
 			$table->foreignId('quiz_id');
 			$table->foreignId('user_id');
-			$table->dateTime('completion_date');
-			$table->integer('points');
+			$table->dateTime('completion_date')->default(now());
+			$table->integer('points')->default(0);
 		});
 	}
 
