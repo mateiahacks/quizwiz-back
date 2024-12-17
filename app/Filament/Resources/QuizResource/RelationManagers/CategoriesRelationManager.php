@@ -38,6 +38,9 @@ class CategoriesRelationManager extends RelationManager
 			])
 			->headerActions([
 				Tables\Actions\CreateAction::make(),
+				Tables\Actions\AttachAction::make()
+					->preloadRecordSelect()
+					->label('Attach Existing Category'),
 			])
 			->actions([
 				Tables\Actions\EditAction::make(),
