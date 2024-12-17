@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use App\Enums\Difficulty;
 use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -41,9 +43,10 @@ class Quiz extends Model
 				->maxLength(255),
 			FileUpload::make('image')
 				->image(),
-			TextInput::make('difficulty_level')
+			Select::make('difficulty_level')
 				->required()
-				->maxLength(255),
+				->enum(Difficulty::class)
+				->options(Difficulty::class),
 			TextInput::make('total_time')
 				->label('Total time in seconds')
 				->required()
