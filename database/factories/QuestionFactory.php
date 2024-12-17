@@ -22,8 +22,8 @@ class QuestionFactory extends Factory
 	{
 		return [
 			'quiz_id' => Quiz::factory(),
-			'content' => $this->faker->text(50),
-			'points'  => $this->faker->numberBetween(-10000, 10000),
+			'content' => $this->faker->text(50) . '?',
+			'points'  => $this->faker->numberBetween(1, 5),
 		];
 	}
 }

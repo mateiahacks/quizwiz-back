@@ -23,9 +23,8 @@ class QuizFactory extends Factory
 			'title'            => $this->faker->sentence(4),
 			'image'            => $this->faker->word(),
 			'difficulty_level' => $this->faker->word(),
-			'total_time'       => $this->faker->numberBetween(1000, 10000),
-			'total_users'      => $this->faker->numberBetween(1000, 10000),
-			'instructions'     => $this->faker->word(),
+			'total_time'       => $this->faker->numberBetween(60, 1000),
+			'instructions'     => $this->faker->sentence(50),
 		];
 	}
 }

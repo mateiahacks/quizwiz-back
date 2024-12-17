@@ -45,6 +45,7 @@ class QuizResource extends Resource
 					->numeric()
 					->sortable(),
 				Tables\Columns\TextColumn::make('instructions')
+					->limit(20)
 					->searchable(),
 				Tables\Columns\TextColumn::make('created_at')
 					->dateTime()

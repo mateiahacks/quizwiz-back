@@ -17,7 +17,7 @@ return new class extends Migration {
 			$table->string('difficulty_level');
 			$table->integer('total_time');
 			$table->integer('total_users')->default(0);
-			$table->string('instructions');
+			$table->longText('instructions');
 			$table->timestamps();
 		});
 	}

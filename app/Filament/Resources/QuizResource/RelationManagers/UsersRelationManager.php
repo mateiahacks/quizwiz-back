@@ -39,11 +39,20 @@ class UsersRelationManager extends RelationManager
 			->headerActions([
 				Tables\Actions\AttachAction::make()
 					->preloadRecordSelect()
+					->after(function ($record, $data) {
+						// Increment total_users count on the Quiz model
+						$quiz = $this->getOwnerRecord();
+						$quiz->increment('total_users');
+					})
 					->label('Attach Existing User'),
 			])
 			->actions([
-				Tables\Actions\EditAction::make(),
-				Tables\Actions\DeleteAction::make(),
+				Tables\Actions\DetachAction::make()
+				->after(function ($record, $data) {
+					// Decrement total_users count on the Quiz model
+					$quiz = $this->getOwnerRecord();
+					$quiz->decrement('total_users');
+				}),
 			])
 			->bulkActions([
 				Tables\Actions\BulkActionGroup::make([
