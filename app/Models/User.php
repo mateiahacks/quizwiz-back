@@ -27,7 +27,7 @@ class User extends Authenticatable implements FilamentUser
 		'remember_token',
 	];
 
-	public function quizes(): BelongsToMany
+	public function quizzes(): BelongsToMany
 	{
 		return $this->belongsToMany(Quiz::class);
 	}

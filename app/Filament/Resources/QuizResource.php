@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\QuizResource\Pages;
 use App\Filament\Resources\QuizResource\RelationManagers\CategoriesRelationManager;
 use App\Filament\Resources\QuizResource\RelationManagers\QuestionsRelationManager;
+use App\Filament\Resources\QuizResource\RelationManagers\UsersRelationManager;
 use App\Models\Quiz;
 use Filament\Forms\Form;
 use Filament\Infolists\Components\Group;
@@ -94,6 +95,7 @@ class QuizResource extends Resource
 		return [
 			CategoriesRelationManager::class,
 			QuestionsRelationManager::class,
+			UsersRelationManager::class,
 		];
 	}
 
