@@ -41,9 +41,6 @@ class QuizResource extends Resource
 				Tables\Columns\TextColumn::make('total_time')
 					->numeric()
 					->sortable(),
-				Tables\Columns\TextColumn::make('total_users')
-					->numeric()
-					->sortable(),
 				Tables\Columns\TextColumn::make('instructions')
 					->limit(20)
 					->searchable(),
