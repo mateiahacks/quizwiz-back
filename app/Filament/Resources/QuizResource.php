@@ -36,7 +36,7 @@ class QuizResource extends Resource
 				Tables\Columns\TextColumn::make('title')
 					->searchable(),
 				Tables\Columns\ImageColumn::make('image'),
-				Tables\Columns\TextColumn::make('difficulty_level')
+				Tables\Columns\TextColumn::make('difficulty.name')
 					->searchable(),
 				Tables\Columns\TextColumn::make('total_time')
 					->numeric()

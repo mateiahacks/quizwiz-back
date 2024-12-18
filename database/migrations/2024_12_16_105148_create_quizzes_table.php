@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Difficulty;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -14,7 +15,7 @@ return new class extends Migration {
 			$table->id();
 			$table->string('title');
 			$table->string('image')->nullable();
-			$table->string('difficulty_level');
+			$table->foreignIdFor(Difficulty::class);
 			$table->integer('total_time');
 			$table->integer('total_users')->default(0);
 			$table->longText('instructions');
