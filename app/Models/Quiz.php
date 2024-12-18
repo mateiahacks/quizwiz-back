@@ -48,10 +48,9 @@ class Quiz extends Model
 				->maxLength(255),
 			FileUpload::make('image')
 				->image(),
-			Select::make('difficulty_level')
-				->required()
-				->enum(Difficulty::class)
-				->options(Difficulty::class),
+			Select::make('difficulty_id')
+				->label('Difficulty')
+				->relationship('difficulty', 'name'),
 			TextInput::make('total_time')
 				->label('Total time in seconds')
 				->required()
