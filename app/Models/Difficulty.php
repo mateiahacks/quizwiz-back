@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\TextInput;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -18,7 +19,17 @@ class Difficulty extends Model
 	public static function getForm()
 	{
 		return [
-			TextInput::make('name'),
+			TextInput::make('name')
+				->label('Difficulty Name')
+				->required(),
+
+			ColorPicker::make('bg_color')
+				->label('Background Color')
+				->default('#FFFFFF'),
+
+			ColorPicker::make('text_color')
+				->label('Text Color')
+				->default('#000000'),
 		];
 	}
 

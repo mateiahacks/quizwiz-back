@@ -25,6 +25,15 @@ class DifficultyResource extends Resource
 	{
 		return $table
 			->columns([
+				Tables\Columns\TextColumn::make('name')
+					->label('Difficulty Name'),
+
+				Tables\Columns\ColorColumn::make('bg_color')
+					->label('Background Color'),
+
+				Tables\Columns\ColorColumn::make('text_color')
+					->label('Text Color'),
+
 				Tables\Columns\TextColumn::make('name'),
 			])
 			->filters([
