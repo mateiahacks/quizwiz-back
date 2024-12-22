@@ -4,12 +4,13 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-class User extends Authenticatable implements FilamentUser
+class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 {
 	/** @use HasFactory<\Database\Factories\UserFactory> */
 	use HasFactory;
@@ -25,6 +26,8 @@ class User extends Authenticatable implements FilamentUser
 	protected $hidden = [
 		'password',
 		'remember_token',
+		'created_at',
+		'updated_at',
 	];
 
 	public function quizzes(): BelongsToMany
