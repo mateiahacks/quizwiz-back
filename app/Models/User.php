@@ -3,7 +3,6 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
-use App\Notifications\CustomVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -30,11 +29,6 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 		'created_at',
 		'updated_at',
 	];
-
-	public function sendEmailVerificationNotification()
-	{
-		return $this->notify(new CustomVerifyEmail());
-	}
 
 	public function quizzes(): BelongsToMany
 	{
