@@ -26,7 +26,10 @@ class AuthController extends Controller
 
 	public function login(LoginRequest $request): JsonResponse
 	{
-		if (Auth::attempt($request->validated())) {
+		$credentials = $request->only('email', 'password');
+		$remember = $request->get('remember');
+
+		if (Auth::attempt($credentials, $remember)) {
 			$request->session()->regenerate();
 			return response()->json(Auth::user());
 		}
@@ -38,12 +41,12 @@ class AuthController extends Controller
 	{
 		Auth::logout();
 		$request->session()->invalidate();
-		$request->session()->regenerateToken();
+		$request->session()->regenerate();
 
 		return response()->json(['message' => 'Logged out']);
 	}
 
-	public function user(Request $request)
+	public function user(Request $request): JsonResponse
 	{
 		return response()->json($request->user());
 	}
