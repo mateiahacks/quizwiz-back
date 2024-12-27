@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,5 +22,29 @@ class AuthController extends Controller
 		event(new Registered($user));
 
 		return response($user);
+	}
+
+	public function login(LoginRequest $request): JsonResponse
+	{
+		if (Auth::attempt($request->validated())) {
+			$request->session()->regenerate();
+			return response()->json(Auth::user());
+		}
+
+		return response()->json(['message' => 'Invalid credentials'], 401);
+	}
+
+	public function logout(Request $request): JsonResponse
+	{
+		Auth::logout();
+		$request->session()->invalidate();
+		$request->session()->regenerateToken();
+
+		return response()->json(['message' => 'Logged out']);
+	}
+
+	public function user(Request $request)
+	{
+		return response()->json($request->user());
 	}
 }
