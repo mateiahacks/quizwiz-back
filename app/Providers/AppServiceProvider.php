@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -42,6 +43,14 @@ class AppServiceProvider extends ServiceProvider
 				]
 			);
 			return env('FRONTEND_URL') . '/verify?url=' . urlencode($signedUrl);
+		});
+
+		ResetPassword::toMailUsing(function (object $notifiable, string $url): MailMessage {
+			return (new MailMessage)
+				->subject('Verify Email Address')
+				->line('Click the button below to verify your email address.')
+				->action('Verify Email Address', $url)
+				->view('vendor.mail.html.layout', ['user' => $notifiable, 'url' => $url]);
 		});
 	}
 }

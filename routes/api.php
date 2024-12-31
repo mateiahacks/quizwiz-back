@@ -14,4 +14,14 @@ Route::prefix('email')->group(function () {
 	});
 });
 
-Route::post('/register', [AuthController::class, 'register'])->name('register');
+Route::middleware('auth:sanctum')->group(function () {
+	Route::get('/user', [AuthController::class, 'user']);
+});
+
+Route::controller(AuthController::class)->group(function () {
+	Route::post('/register', 'register')->name('register');
+	Route::post('/login', 'login')->name('login');
+	Route::post('/logout', 'logout')->name('logout');
+	Route::post('/forgot-password', 'sendResetLink')->name('password.request');
+	Route::post('/reset-password', 'resetPassword')->name('password.reset');
+});

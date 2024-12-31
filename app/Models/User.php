@@ -3,7 +3,9 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
 use Filament\Models\Contracts\FilamentUser;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -46,5 +48,12 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 			'email_verified_at' => 'datetime',
 			'password'          => 'hashed',
 		];
+	}
+
+	public function sendPasswordResetNotification($token): void
+	{
+		$url = env('FRONTEND_URL') . "/reset-password?token={$token}&email={$this->email}";
+
+		$this->notify(new ResetPassword($url));
 	}
 }
