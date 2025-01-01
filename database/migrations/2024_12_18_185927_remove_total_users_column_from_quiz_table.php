@@ -10,8 +10,8 @@ return new class extends Migration {
 	 */
 	public function up(): void
 	{
-		Schema::table('quiz', function (Blueprint $table) {
-			$table->removeColumn('total_users');
+		Schema::table('quizzes', function (Blueprint $table) {
+			$table->dropColumn('total_users');
 		});
 	}
 
@@ -20,8 +20,8 @@ return new class extends Migration {
 	 */
 	public function down(): void
 	{
-		Schema::table('quiz', function (Blueprint $table) {
-			$table->integer('total_users')->default(0);
+		Schema::table('quizzes', function (Blueprint $table) {
+			$table->addColumn('integer', 'total_users')->default(0);
 		});
 	}
 };
