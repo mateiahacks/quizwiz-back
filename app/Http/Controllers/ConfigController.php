@@ -12,6 +12,9 @@ class ConfigController extends Controller
 	public function show(): JsonResponse
 	{
 		$config = Config::first();
+		if (!$config) {
+			return response()->json(['message' => 'Not found'], 404);
+		}
 		$response = [
 			'email'          => $config->email,
 			'phone'          => $config->phone,
