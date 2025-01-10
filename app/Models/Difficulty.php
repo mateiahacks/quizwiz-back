@@ -16,6 +16,11 @@ class Difficulty extends Model
 		'id'      => 'integer',
 	];
 
+	protected $hidden = [
+		'created_at',
+		'updated_at',
+	];
+
 	public static function getForm()
 	{
 		return [
