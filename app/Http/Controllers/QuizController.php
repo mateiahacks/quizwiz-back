@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Quiz;
+use App\Sorts\PopularitySort;
+use Illuminate\Pagination\Paginator;
+use Spatie\QueryBuilder\AllowedFilter;
+use Spatie\QueryBuilder\AllowedSort;
+use Spatie\QueryBuilder\QueryBuilder;
+
+class QuizController extends Controller
+{
+	public function index(): Paginator
+	{
+		return QueryBuilder::for(Quiz::class)
+		->with([
+			'users' => function ($query) {
+				$query->withPivot('completion_date', 'points');
+			},
+			'categories',
+			'difficulty'])
+			->allowedFilters([
+				AllowedFilter::scope('categories', 'filterByCategory'),
+				AllowedFilter::exact('difficulty_id'),
+				AllowedFilter::scope('completedByMe'),
+				AllowedFilter::scope('notCompletedByMe'),
+				'title',
+			])
+			->allowedSorts([
+				'title',
+				'created_at',
+				AllowedSort::custom('popularity', new PopularitySort()),
+			])
+			->withSum('questions', 'points')
+			->simplePaginate(5);
+	}
+}

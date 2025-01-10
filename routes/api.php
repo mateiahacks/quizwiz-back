@@ -3,7 +3,9 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ConfigController;
+use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\EmailController;
+use App\Http\Controllers\QuizController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('email')->group(function () {
@@ -27,6 +29,12 @@ Route::controller(AuthController::class)->group(function () {
 	Route::post('/forgot-password', 'sendResetLink')->name('password.request');
 	Route::post('/reset-password', 'resetPassword')->name('password.reset');
 });
+
+Route::controller(QuizController::class)->group(function () {
+	Route::get('/quizzes', 'index');
+});
+
+Route::get('/difficulties', [DifficultyController::class, 'index']);
 
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
 
