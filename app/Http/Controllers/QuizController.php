@@ -2,18 +2,19 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\QuizResource;
 use App\Models\Quiz;
 use App\Sorts\PopularitySort;
-use Illuminate\Pagination\Paginator;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\AllowedSort;
 use Spatie\QueryBuilder\QueryBuilder;
 
 class QuizController extends Controller
 {
-	public function index(): Paginator
+	public function index(): AnonymousResourceCollection
 	{
-		return QueryBuilder::for(Quiz::class)
+		$quizzes = QueryBuilder::for(Quiz::class)
 		->with([
 			'users' => function ($query) {
 				$query->withPivot('completion_date', 'points');
@@ -34,5 +35,7 @@ class QuizController extends Controller
 			])
 			->withSum('questions', 'points')
 			->simplePaginate(5);
+
+		return QuizResource::collection($quizzes);
 	}
 }
