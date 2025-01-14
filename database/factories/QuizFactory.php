@@ -21,6 +21,7 @@ class QuizFactory extends Factory
 	{
 		return [
 			'title'            => $this->faker->sentence(4),
+			'description'      => $this->faker->sentence(15),
 			'image'            => null,
 			'difficulty_id'    => $this->faker->randomElement([1, 2, 3]),
 			'total_time'       => $this->faker->numberBetween(60, 1000),
