@@ -30,11 +30,12 @@ Route::controller(AuthController::class)->group(function () {
 	Route::post('/reset-password', 'resetPassword')->name('password.reset');
 });
 
-Route::controller(QuizController::class)->group(function () {
-	Route::get('/quizzes', 'index');
+Route::controller(QuizController::class)->prefix('quizzes')->group(function () {
+	Route::get('/', 'index')->name('quizzes');
+	Route::get('/{quiz}', 'show')->name('quiz');
 });
 
-Route::get('/difficulties', [DifficultyController::class, 'index']);
+Route::get('/difficulties', [DifficultyController::class, 'index'])->name('difficulties');
 
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories');
 
