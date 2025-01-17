@@ -24,6 +24,9 @@ class QuestionsRelationManager extends RelationManager
 				Forms\Components\TextInput::make('content')
 					->required()
 					->maxLength(255),
+				Forms\Components\TextInput::make('points')
+				->required()
+				->numeric(),
 			]);
 	}
 

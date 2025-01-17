@@ -76,6 +76,7 @@ class QuizResource extends Resource
 					Group::make()
 					->schema([
 						ImageEntry::make('image'),
+						TextEntry::make('description'),
 						TextEntry::make('instructions'),
 					]),
 					Group::make()

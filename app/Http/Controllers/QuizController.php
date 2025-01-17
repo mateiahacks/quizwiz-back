@@ -37,4 +37,14 @@ class QuizController extends Controller
 
 		return QuizResource::collection($quizzes);
 	}
+
+	public function show(Quiz $quiz): QuizResource
+	{
+		return new QuizResource($quiz->load([
+			'users' => function ($query) {
+				$query->withPivot('completion_date', 'points');
+			},
+			'categories',
+			'difficulty']));
+	}
 }

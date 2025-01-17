@@ -84,9 +84,10 @@ class Quiz extends Model
 				->label('Total time in seconds')
 				->required()
 				->numeric(),
+			Textarea::make('description')
+				->required(),
 			Textarea::make('instructions')
-				->required()
-				->maxLength(255),
+				->required(),
 		];
 	}
 }
