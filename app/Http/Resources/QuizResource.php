@@ -24,7 +24,7 @@ class QuizResource extends JsonResource
 			'description'     => $this->description,
 			'created_at'      => $this->created_at->format('Y-m-d H:i:s'),
 			'total_points'    => $this->questions()->sum('points'),
-			'question_count'  => $this->questions()->count(),
+			'questions'       => $this->whenLoaded('questions'),
 			'categories'      => $this->whenLoaded('categories'),
 			'difficulty'      => $this->whenLoaded('difficulty'),
 			'users'           => $this->whenLoaded('users'),

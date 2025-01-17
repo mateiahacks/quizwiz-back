@@ -45,6 +45,9 @@ class QuizController extends Controller
 				$query->withPivot('completion_date', 'points');
 			},
 			'categories',
+			'questions' => function ($query) {
+				$query->with('answers');
+			},
 			'difficulty']));
 	}
 }
