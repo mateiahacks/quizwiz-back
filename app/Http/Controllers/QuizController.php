@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SubmitQuizRequest;
 use App\Http\Resources\QuizResource;
 use App\Models\Quiz;
+use App\Services\QuizService;
 use App\Sorts\PopularitySort;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\AllowedFilter;
 use Spatie\QueryBuilder\AllowedSort;
@@ -12,6 +15,10 @@ use Spatie\QueryBuilder\QueryBuilder;
 
 class QuizController extends Controller
 {
+	public function __construct(protected QuizService $service)
+	{
+	}
+
 	public function index(): AnonymousResourceCollection
 	{
 		$quizzes = QueryBuilder::for(Quiz::class)
@@ -46,5 +53,15 @@ class QuizController extends Controller
 			},
 			'categories',
 			'difficulty']));
+	}
+
+	public function submit(SubmitQuizRequest $request): JsonResponse
+	{
+		$validated = $request->validated();
+
+		$quizId = $validated['quiz_id'];
+		$filledQuestions = $validated['filledQuestions'];
+
+		return $this->service->submit($quizId, $filledQuestions);
 	}
 }

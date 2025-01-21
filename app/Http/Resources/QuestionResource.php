@@ -18,6 +18,7 @@ class QuestionResource extends JsonResource
 			'id'                   => $this->id,
 			'content'              => $this->content,
 			'answers'              => AnswerResource::collection($this->answers),
+			'points'               => $this->points,
 			'correct_answer_count' => $this->answers->where('is_correct', true)->count(),
 		];
 	}

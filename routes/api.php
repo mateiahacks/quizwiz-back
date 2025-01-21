@@ -20,6 +20,7 @@ Route::prefix('email')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
 	Route::get('/user', [AuthController::class, 'user']);
+	Route::post('/submit-quiz', [QuizController::class, 'submit']);
 });
 
 Route::controller(AuthController::class)->group(function () {
