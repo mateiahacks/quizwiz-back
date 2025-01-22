@@ -24,7 +24,13 @@ class DatabaseSeeder extends Seeder
 			'is_admin' => true,
 		]);
 
-		Difficulty::factory(3)->create();
+		Difficulty::factory(3)
+			->sequence(
+				['name' => 'Low'],
+				['name' => 'Middle'],
+				['name' => 'High'],
+			)
+			->create();
 
 		Config::create([
 			'email'    => 'redberry@example.ge',
