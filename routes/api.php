@@ -19,7 +19,8 @@ Route::prefix('email')->group(function () {
 });
 
 Route::middleware('auth:sanctum')->group(function () {
-	Route::get('/user', [AuthController::class, 'user']);
+	Route::get('/user', [AuthController::class, 'user'])->name('user');
+	Route::post('/submit-quiz', [QuizController::class, 'submit'])->middleware('verified')->name('submit');
 });
 
 Route::controller(AuthController::class)->group(function () {
