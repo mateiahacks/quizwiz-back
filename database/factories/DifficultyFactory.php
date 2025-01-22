@@ -21,7 +21,9 @@ class DifficultyFactory extends Factory
 	public function definition(): array
 	{
 		return [
-			'name' => $this->faker->randomElement(DifficultyEnum::class),
+			'name'       => $this->faker->randomElement(DifficultyEnum::class),
+			'bg_color'   => $this->faker->hexColor(),
+			'text_color' => $this->faker->hexColor(),
 		];
 	}
 }

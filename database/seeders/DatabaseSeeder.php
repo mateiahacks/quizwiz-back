@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Enums\Difficulty as DifficultyEnum;
-use App\Models\Answer;
+use App\Models\Config;
 use App\Models\Difficulty;
+use App\Models\Quiz;
 use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -24,14 +24,23 @@ class DatabaseSeeder extends Seeder
 			'is_admin' => true,
 		]);
 
-		Difficulty::factory(3)
-			->sequence(
-				['name' => DifficultyEnum::LOW],
-				['name' => DifficultyEnum::MIDDLE],
-				['name' => DifficultyEnum::HIGH],
-			)
-			->create();
+		Difficulty::factory(3)->create();
 
-		Answer::factory(10)->create();
+		Config::create([
+			'email'    => 'redberry@example.ge',
+			'phone'    => '+995 557122112',
+			'facebook' => 'https://fb.com',
+			'linkedin' => 'https://linkedin.com',
+		]);
+
+		Quiz::factory()
+			->hasCategories(2)
+			->hasQuestions(5)
+			->createMany([
+				['difficulty_id' => 1, 'title' => 'Nice Quiz'],
+				['difficulty_id' => 2, 'title' => 'Great questions'],
+				['difficulty_id' => 3, 'title' => 'Funny one'],
+				['difficulty_id' => 2, 'title' => 'Test quiz 1'],
+			]);
 	}
 }
