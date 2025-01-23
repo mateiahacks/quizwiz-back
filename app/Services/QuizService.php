@@ -44,13 +44,13 @@ class QuizService
 		];
 	}
 
-	public function submit(int $quizId, array $filledQuestions): JsonResponse
+	public function submit(int $quizId, int $time, array $filledQuestions): JsonResponse
 	{
 		$results = $this->results($filledQuestions);
 
 		$user = User::findOrFail(Auth::id());
 		$user->quizzes()->attach([
-			$quizId => ['points' => $results['final_points']],
+			$quizId => ['points' => $results['final_points'], 'completion_time' => $time],
 		]);
 
 		return response()->json($results);

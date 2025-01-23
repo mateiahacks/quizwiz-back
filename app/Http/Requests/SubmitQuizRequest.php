@@ -22,11 +22,12 @@ class SubmitQuizRequest extends FormRequest
 	public function rules(): array
 	{
 		return [
-			'quiz_id'                              => 'required|integer|exists:quizzes,id',
-			'filledQuestions'                      => 'array',
-			'filledQuestions.*.question_id'        => 'required|integer|exists:questions,id',
-			'filledQuestions.*.selected_answers'   => 'array',
-			'filledQuestions.*.selected_answers.*' => 'integer|exists:answers,id',
+			'quiz_id'                                         => 'required|integer|exists:quizzes,id',
+			'completion_time'                                 => 'required|integer',
+			'filledQuestions'                                 => 'array',
+			'filledQuestions.*.question_id'                   => 'required|integer|exists:questions,id',
+			'filledQuestions.*.selected_answers'              => 'array',
+			'filledQuestions.*.selected_answers.*'            => 'integer|exists:answers,id',
 		];
 	}
 }

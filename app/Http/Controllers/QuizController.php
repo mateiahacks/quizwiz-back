@@ -24,7 +24,7 @@ class QuizController extends Controller
 		$quizzes = QueryBuilder::for(Quiz::class)
 		->with([
 			'users' => function ($query) {
-				$query->withPivot('completion_date', 'points');
+				$query->withPivot('completion_date', 'points', 'completion_time');
 			},
 			'categories',
 			'difficulty'])
@@ -49,7 +49,7 @@ class QuizController extends Controller
 	{
 		return new QuizResource($quiz->load([
 			'users' => function ($query) {
-				$query->withPivot('completion_date', 'points');
+				$query->withPivot('completion_date', 'points', 'completion_time');
 			},
 			'categories',
 			'difficulty']));
@@ -60,8 +60,9 @@ class QuizController extends Controller
 		$validated = $request->validated();
 
 		$quizId = $validated['quiz_id'];
+		$time = $validated['completion_time'];
 		$filledQuestions = $validated['filledQuestions'];
 
-		return $this->service->submit($quizId, $filledQuestions);
+		return $this->service->submit($quizId, $time, $filledQuestions);
 	}
 }
