@@ -30,10 +30,10 @@ class QuizFilterTest extends TestCase
 			->hasCategories(2)
 			->hasQuestions(5)
 			->createMany([
-				['difficulty_id' => 1, 'title' => 'Nice Quiz'],
-				['difficulty_id' => 2, 'title' => 'Great questions'],
-				['difficulty_id' => 3, 'title' => 'Funny one'],
-				['difficulty_id' => 2, 'title' => 'Test quiz 1'],
+				['difficulty_id' => 1, 'title' => 'Nice Quiz', 'created_at' => now()->subDays(4)],
+				['difficulty_id' => 2, 'title' => 'Great questions', 'created_at' => now()->subDays(3)],
+				['difficulty_id' => 3, 'title' => 'Funny one', 'created_at' => now()->subDays(1)],
+				['difficulty_id' => 2, 'title' => 'Test quiz 1', 'created_at' => now()->subDays(2)],
 			]);
 	}
 
@@ -105,6 +105,89 @@ class QuizFilterTest extends TestCase
 		->assertJsonCount(2, 'data')
 		->assertJsonFragment(['title' => 'Great questions'])
 		->assertJsonFragment(['title' => 'Test quiz 1']);
+	}
+
+	public function test_sort_quizzes_by_created_at_desc_should_return_in_correct_order(): void
+	{
+		$response = $this->getJson('/api/quizzes?sort=-created_at');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.0.title', 'Funny one')
+			->assertJsonPath('data.1.title', 'Test quiz 1')
+			->assertJsonPath('data.2.title', 'Great questions')
+			->assertJsonPath('data.3.title', 'Nice Quiz');
+	}
+
+	public function test_sort_quizzes_by_created_at_asc_should_return_in_correct_order(): void
+	{
+		$response = $this->getJson('/api/quizzes?sort=created_at');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.0.title', 'Nice Quiz')
+			->assertJsonPath('data.1.title', 'Great questions')
+			->assertJsonPath('data.2.title', 'Test quiz 1')
+			->assertJsonPath('data.3.title', 'Funny one');
+	}
+
+	public function test_sort_quizzes_by_title_asc_should_return_in_correct_order(): void
+	{
+		$response = $this->getJson('/api/quizzes?sort=title');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.0.title', 'Funny one')
+			->assertJsonPath('data.1.title', 'Great questions')
+			->assertJsonPath('data.2.title', 'Nice Quiz')
+			->assertJsonPath('data.3.title', 'Test quiz 1');
+	}
+
+	public function test_sort_quizzes_by_title_desc_should_return_in_correct_order(): void
+	{
+		$response = $this->getJson('/api/quizzes?sort=-title');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.0.title', 'Test quiz 1')
+			->assertJsonPath('data.1.title', 'Nice Quiz')
+			->assertJsonPath('data.2.title', 'Great questions')
+			->assertJsonPath('data.3.title', 'Funny one');
+	}
+
+	public function test_sort_by_popularity_asc_should_return_in_correct_order(): void
+	{
+		Quiz::find(3)->users()->attach(User::factory()->create());
+		Quiz::find(3)->users()->attach(User::factory()->create());
+		Quiz::find(4)->users()->attach(User::factory()->create());
+
+		$response = $this->getJson('/api/quizzes?sort=popularity');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.3.title', 'Funny one')
+			->assertJsonPath('data.2.title', 'Test quiz 1');
+	}
+
+	public function test_sort_by_popularity_desc_should_return_in_correct_order(): void
+	{
+		Quiz::find(3)->users()->attach(User::factory()->create());
+		Quiz::find(3)->users()->attach(User::factory()->create());
+		Quiz::find(4)->users()->attach(User::factory()->create());
+
+		$response = $this->getJson('/api/quizzes?sort=-popularity');
+
+		$response->assertStatus(200)
+			->assertJsonPath('data.0.title', 'Funny one')
+			->assertJsonPath('data.1.title', 'Test quiz 1');
+	}
+
+	public function test_filter_and_sort_combined_should_return_correct_data_in_correct_order(): void
+	{
+		Quiz::find(2)->categories()->attach(Category::factory()->create(['id' => 10]));
+		Quiz::find(4)->categories()->attach(Category::factory()->create(['id' => 11]));
+
+		$response = $this->getJson('/api/quizzes?filter[difficulty_id]=2&filter[categories]=10,11&sort=created_at');
+
+		$response->assertStatus(200)
+		->assertJsonCount(2, 'data')
+		->assertJsonFragment(['title' => 'Test quiz 1'])
+		->assertJsonFragment(['title' => 'Great questions']);
 	}
 
 	public function test_request_without_filters_should_be_successful_and_correct_length(): void
