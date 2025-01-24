@@ -48,10 +48,12 @@ class QuizService
 	{
 		$results = $this->results($filledQuestions);
 
-		$user = User::findOrFail(Auth::id());
-		$user->quizzes()->attach([
-			$quizId => ['points' => $results['final_points'], 'completion_time' => $time],
-		]);
+		$user = User::find(Auth::id());
+		if ($user && $user->email_verified_at) {
+			$user->quizzes()->attach([
+				$quizId => ['points' => $results['final_points'], 'completion_time' => $time],
+			]);
+		}
 
 		return response()->json($results);
 	}

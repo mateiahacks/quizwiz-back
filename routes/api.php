@@ -20,7 +20,6 @@ Route::prefix('email')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
 	Route::get('/user', [AuthController::class, 'user'])->name('user');
-	Route::post('/submit-quiz', [QuizController::class, 'submit'])->middleware('verified')->name('submit');
 });
 
 Route::controller(AuthController::class)->group(function () {
@@ -34,6 +33,7 @@ Route::controller(AuthController::class)->group(function () {
 Route::controller(QuizController::class)->prefix('quizzes')->group(function () {
 	Route::get('/', 'index')->name('quizzes');
 	Route::get('/{quiz}', 'show')->name('quiz');
+	Route::post('/submit-quiz', 'submit')->name('submit');
 });
 
 Route::get('/difficulties', [DifficultyController::class, 'index'])->name('difficulties');
