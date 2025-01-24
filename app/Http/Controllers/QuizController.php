@@ -40,7 +40,7 @@ class QuizController extends Controller
 				'created_at',
 				AllowedSort::custom('popularity', new PopularitySort()),
 			])
-			->simplePaginate(5);
+			->simplePaginate(9);
 
 		return QuizResource::collection($quizzes);
 	}
