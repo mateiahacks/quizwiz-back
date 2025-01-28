@@ -98,3 +98,12 @@ This project is a backend API built using Laravel, designed to handle quizzes an
 Database schema
 
 -   View database schema on [DrawSQL](https://drawsql.app/teams/anubis-3/diagrams/quiz-wiz)
+
+## Production
+
+https://api.quizwiz.mate-giorbelidze.redberryinternship.ge (/admin for admin panel)
+
+Admin credentials
+
+-   admin@gmail.com
+-   admin123
