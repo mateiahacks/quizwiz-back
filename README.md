@@ -8,6 +8,7 @@ This project is a backend API built using Laravel, designed to handle quizzes an
 -   [Prerequisites](#prerequisites-)
 -   [Installation](#installation)
 -   [Resources](#resources-)
+-   [Production](#production)
 
 ## Features 🚀
 
