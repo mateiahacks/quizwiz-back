@@ -37,7 +37,7 @@
                     <!-- Button -->
                     <tr>
                         <td align="center" style="padding: 20px;">
-                            <a href="{{ $url }}" style="display: inline-block; background-color: #4B69FD; color: white; text-decoration: none; padding: 12px 24px; font-weight: 700; font-size: 16px;">
+                            <a href="{{ $url }}" style="display: inline-block; background-color: #4B69FD; color: white; text-decoration: none; padding: 12px 40px; font-weight: 700; font-size: 16px; border-radius: 10px;">
                                 Verify now
                             </a>
                         </td>
