@@ -32,7 +32,7 @@ class Answer extends Model
 					return $id !== null;
 				})
 				->columnSpan(1)
-				->relationship('question', 'id')
+				->relationship('question', 'content')
 				->required(),
 			TextInput::make('content')
 				->required()
