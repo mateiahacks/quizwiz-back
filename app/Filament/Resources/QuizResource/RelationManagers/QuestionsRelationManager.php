@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\QuizResource\RelationManagers;
 
-use Filament\Forms;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Forms\Form;
 use Filament\Resources\RelationManagers\RelationManager;
 use Filament\Tables;
@@ -21,12 +23,24 @@ class QuestionsRelationManager extends RelationManager
 	{
 		return $form
 			->schema([
-				Forms\Components\TextInput::make('content')
+				TextInput::make('content')
 					->required()
 					->maxLength(255),
-				Forms\Components\TextInput::make('points')
+				TextInput::make('points')
 				->required()
 				->numeric(),
+				Repeater::make('answers')
+					->relationship('answers')
+					->label('Answers')
+					->schema([
+						TextInput::make('content')
+							->label('Answer Text')
+							->required(),
+
+						Toggle::make('is_correct')
+							->label('Correct Answer?'),
+					])
+					->columnSpan('full'),
 			]);
 	}
 

@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -40,6 +42,18 @@ class Question extends Model
 			TextInput::make('points')
 				->required()
 				->numeric(),
+			Repeater::make('answers')
+			->relationship('answers')
+			->label('Answers')
+			->schema([
+				TextInput::make('content')
+					->label('Answer content')
+					->required(),
+
+				Toggle::make('is_correct')
+					->label('Correct Answer?'),
+			])
+			->columnSpan('full'),
 		];
 	}
 }
